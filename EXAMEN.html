@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Examen de Opción Múltiple</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #eef2f3;
+        padding: 20px;
+    }
+    .pregunta {
+        background: white;
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+    button {
+        padding: 10px 20px;
+        font-size: 16px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        background-color: #2196F3;
+        color: white;
+    }
+    #resultado {
+        font-size: 18px;
+        margin-top: 20px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<h1>Examen de Programación</h1>
+
+<div class="pregunta">
+    <p>1. ¿Cuál es un lenguaje de programación?</p>
+    <label><input type="radio" name="p1" value="a"> HTML</label><br>
+    <label><input type="radio" name="p1" value="b"> Python</label><br>
+    <label><input type="radio" name="p1" value="c"> CSS</label>
+</div>
+
+<div class="pregunta">
+    <p>2. ¿Cuál es un sistema operativo?</p>
+    <label><input type="radio" name="p2" value="a"> MySQL</label><br>
+    <label><input type="radio" name="p2" value="b"> Linux</label><br>
+    <label><input type="radio" name="p2" value="c"> PostgreSQL</label>
+</div>
+
+<div class="pregunta">
+    <p>3. ¿Cuál es una base de datos?</p>
+    <label><input type="radio" name="p3" value="a"> Windows</label><br>
+    <label><input type="radio" name="p3" value="b"> Oracle</label><br>
+    <label><input type="radio" name="p3" value="c"> MacOS</label>
+</div>
+
+<div class="pregunta">
+    <p>4. ¿Qué se usa para dar estilo a una página web?</p>
+    <label><input type="radio" name="p4" value="a"> HTML</label><br>
+    <label><input type="radio" name="p4" value="b"> Java</label><br>
+    <label><input type="radio" name="p4" value="c"> CSS</label>
+</div>
+
+<div class="pregunta">
+    <p>5. ¿Qué lenguaje se ejecuta en el navegador?</p>
+    <label><input type="radio" name="p5" value="a"> JavaScript</label><br>
+    <label><input type="radio" name="p5" value="b"> C++</label><br>
+    <label><input type="radio" name="p5" value="c"> Python</label>
+</div>
+
+<button onclick="calcularResultado()">Enviar Examen</button>
+
+<div id="resultado"></div>
+
+<script>
+function calcularResultado() {
+    let puntaje = 0;
+
+    const respuestasCorrectas = {
+        p1: "b",
+        p2: "b",
+        p3: "b",
+        p4: "c",
+        p5: "a"
+    };
+
+    for (let pregunta in respuestasCorrectas) {
+        let seleccion = document.querySelector(`input[name="${pregunta}"]:checked`);
+        if (seleccion && seleccion.value === respuestasCorrectas[pregunta]) {
+            puntaje++;
+        }
+    }
+
+    document.getElementById("resultado").innerText =
+        "Tu puntaje es: " + puntaje + " de 5";
+}
+</script>
+
+</body>
+</html>
